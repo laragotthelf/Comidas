@@ -64,7 +64,7 @@ function needsFor(w){const N={},o=cs;[S,...S.spaces].forEach(y=>{cs=y===S?0:y.id
 function needs(){const N={};pend().forEach(m=>ings(m).forEach(i=>{const k=key(i.name,i.u);N[k]=N[k]||{name:i.name,g:U[i.u][0],v:0};N[k].v+=i.q*U[i.u][1]}));return N}
 function status(){const st={},R={},rs={};pend().sort(cmp).forEach(m=>{if(m.pm){const p=(D().ready||[]).find(x=>x.id==m.pm),av=rs[m.pm]??(p?p.qty:0),h=Math.min(Math.max(av,0),m.people);rs[m.pm]=av-h;const ms=h<m.people-1e-9?[{name:(p?p.name:'Comida hecha'),g:'porc.',v:m.people-h}]:[];R[m.id]={miss:ms,c:!ms.length?'g':h>0?'y':'r',pm:1};return}const I=ings(m),miss=[];I.forEach(i=>{const k=key(i.name,i.u),w=mealSource(m,k);if(!w)return;const sk=(w===S?0:w.id)+":"+k,n=i.q*U[i.u][1],av=st[sk]??sourceStock(w,k),h=Math.min(Math.max(av,0),n);st[sk]=av-h;if(h<n-1e-9)miss.push({name:i.name,g:U[i.u][0],v:n-h})});R[m.id]={miss,c:!miss.length?'g':miss.length*2<=I.length?'y':'r'}});return R}
 function short(){const N=needsFor(D()),T=Object.fromEntries(Object.keys(N).map(k=>[k,sourceStock(D(),k)]));return Object.entries(N).filter(([k,n])=>n.v>(T[k]||0)+1e-9).map(([k,n])=>({k,name:n.name,g:n.g,v:n.v-(T[k]||0),...(f=>({cat:f.cat||'Otros',store:f.store||'Otros'}))([...D().inv,...S.inv].find(i=>ik(i)==k)||{})}))}
-const st=i=>i.qty<=1e-7?['agotado','r']:i.qty<i.min?['bajo mínimo','y']:null;
+const st=i=>i.qty<=1e-7?['agotado','r']:i.qty<=i.min?['bajo mínimo','y']:null;
 const low=()=>D().inv.filter(i=>st(i)?.[1]==='y');
 const outOfStock=()=>D().inv.filter(i=>st(i)?.[1]==='r');
 const X=()=>{$('#ov').classList.remove('on');if(csBack!==null){cs=csBack;csBack=null}},M=h=>{nokb();$('#md').innerHTML=h;$('#ov').classList.add('on')},V=id=>$('#'+id).value;
